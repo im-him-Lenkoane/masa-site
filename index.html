@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MASA: free study materials</title>
+<meta name="claude:search" content="MASA is a free study site for CAPS Matric subjects and university maths and mechanics modules. Visitors pick a course to see its units, videos and documents.">
+<link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+<header class="top">
+  <button id="menuBtn" class="icon" aria-label="Open course menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="logo" href="#home"><img src="logo.webp" alt="MASA, Men of Applied Sciences and Arts"></a>
+  <button id="searchBtn" class="icon" aria-label="Search courses"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+</header>
+<nav id="menu" class="drawer" hidden></nav>
+<div id="searchBar" class="search" hidden><input id="search" type="search" placeholder="Search courses" aria-label="Search courses"></div>
+<main id="app"></main>
+<footer><a href="terms.html">Terms of use</a> <a href="licences.html">Licences</a></footer>
+<noscript><p class="pad">Please turn on JavaScript to use MASA.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
