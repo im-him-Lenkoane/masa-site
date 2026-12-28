@@ -40,7 +40,7 @@ function subjectPage(s) {
   });
   const start = () => { if (list[0]) { list[0].open = true; list[0].scrollIntoView({behavior: 'smooth'}); } };
   app.replaceChildren(
-    el('div', {className: 'crumb'}, el('a', {href: '#home', textContent: 'Catalog'}), ' › ' + s.name),
+    el('div', {className: 'crumb'}, el('a', {href: '#subjects', textContent: 'Catalog'}), ' › ' + s.name),
     el('div', {className: 'hero', textContent: s.code}),
     el('div', {className: 'pad'}, el('h1', {textContent: s.name}),
       tabbed([['Past papers', () => materials(mine, 'paper')], ['Exam practice', () => materials(mine, 'exam')]]),
@@ -57,14 +57,15 @@ function banner() {
   return el('section', {className: 'banner'}, track, ...(posters.length > 1
     ? [el('button', {textContent: 'Previous', onclick: () => move(-1)}), el('button', {textContent: 'Next', onclick: () => move(1)})] : []));
 }
-function catalog(term = '') {
+function catalog(term = '', cat = '') {
+  const shown = cats.filter((c) => !cat || c.name.toLowerCase().includes(cat));
   const found = subjects.filter((s) => `${s.code} ${s.name}`.toLowerCase().includes(term.trim().toLowerCase()));
-  app.replaceChildren(el('div', {className: 'pad'}, ...(term ? [] : [banner()]),
+  app.replaceChildren(el('div', {className: 'pad'}, ...(term || cat ? [] : [banner()]),
     el('h1', {textContent: 'Free study materials'}),
-    ...cats.flatMap((c) => {
+    ...shown.flatMap((c) => {
       const inCat = found.filter((s) => s.category_id === c.id);
       return inCat.length ? [el('h2', {textContent: c.name}), el('div', {className: 'grid'}, ...inCat.map(link))] : [];
-    }), ...(found.length ? [] : [note('No subjects found.')])));
+    }), ...(found.some((s) => shown.some((c) => c.id === s.category_id)) ? [] : [note('No subjects here yet. Coming soon.')])));
 }
 function setMenu(open) { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); }
 const CONTACT = ''; // public contact email for Teach, Partner and Support
@@ -82,7 +83,7 @@ function buildMenu() {
   const a = (href, textContent) => el('a', {href, textContent});
   menu.replaceChildren(
     el('div', {className: 'menuhead'}, el('button', {className: 'close', textContent: '×', ariaLabel: 'Close menu', onclick: () => setMenu(false)}), el('b', {textContent: 'Explore'})),
-    group('Learning catalogue', a('#home', 'All subjects'), ...cats.flatMap((c) => {
+    group('Learning catalogue', a('#home', 'Home'), a('#subjects', 'All subjects'), ...cats.flatMap((c) => {
       const inCat = subjects.filter((s) => s.category_id === c.id);
       return inCat.length ? [el('h3', {textContent: c.name}), ...inCat.map((s) => a('#' + s.slug, s.name))] : [];
     })),
@@ -111,33 +112,55 @@ function infoPage([title, text]) {
   app.replaceChildren(el('div', {className: 'pad'}, el('h1', {textContent: title}), note(text),
     CONTACT ? el('a', {className: 'btn', href: 'mailto:' + CONTACT, textContent: 'Email us'}) : note('Contact details coming soon.')));
 }
+const PASS_RATE = ''; // only enter a real, verifiable figure, e.g. '82%'
+let ready = false;
+const isHome = () => ['', '#', '#home'].includes(location.hash);
+
+function landing() {
+  app.replaceChildren();
+  if (PASS_RATE) $('s-pass').textContent = PASS_RATE;
+  if (!ready) return;
+  $('s-modules').textContent = subjects.length;
+  $('s-topics').textContent = topics.length;
+  $('s-files').textContent = items.filter((i) => i.kind !== 'banner').length;
+  $('posters').replaceChildren(...(items.some((i) => i.kind === 'banner') ? [banner()] : []));
+}
 function route() {
   setMenu(false);
-  const s = subjects.find((x) => '#' + x.slug === location.hash);
+  $('landing').hidden = !isHome();
+  if (isHome()) return landing();
   const key = location.hash.slice(1);
+  if (Object.hasOwn(PAGES, key)) return infoPage(PAGES[key]);
+  if (!ready) return app.replaceChildren(note('Loading'));
+  const s = subjects.find((x) => x.slug === key);
   const lib = key.match(/^library(?:-(paper|exam|video))?$/);
+  const cat = key.match(/^cat-(matric|university|tvet)$/);
   if (s) subjectPage(s);
   else if (lib) library(lib[1]);
-  else if (Object.hasOwn(PAGES, key)) infoPage(PAGES[key]);
-  else catalog();
-  window.scrollTo(0, 0);
+  else catalog('', cat ? cat[1] : '');
 }
 async function load() {
-  app.replaceChildren(note('Loading'));
+  route();
   try {
     const get = async (t) => { const r = await db.from(t).select('*').order(t === 'courses' ? 'name' : 'id'); if (r.error) throw r.error; return r.data; };
     [cats, subjects, topics, items] = await Promise.all(['categories', 'courses', 'topics', 'items'].map(get));
+    ready = true;
     buildMenu();
     route();
   } catch (e) {
     console.error(e);
-    app.replaceChildren(note('Materials could not load. Check your connection and refresh.'));
+    if (!isHome()) app.replaceChildren(note('Materials could not load. Check your connection and refresh.'));
   }
 }
 menuBtn.onclick = () => setMenu(menu.hidden);
 $('searchBtn').onclick = () => { searchBar.hidden = !searchBar.hidden; if (!searchBar.hidden) search.focus(); };
-search.oninput = () => catalog(search.value);
-window.addEventListener('hashchange', route);
+search.oninput = () => {
+  if (!ready) return;
+  history.replaceState(null, '', '#subjects');
+  $('landing').hidden = true;
+  catalog(search.value);
+};
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 menu.onclick = (e) => { if (e.target.closest('a')) setMenu(false); };
 buildMenu();
 load();

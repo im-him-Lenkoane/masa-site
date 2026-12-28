@@ -73,3 +73,26 @@ textarea{width:100%;padding:12px;font:inherit;background:var(--bg);color:var(--i
 .drawer h3{font-size:16px;text-transform:uppercase;margin:20px 0 4px}
 .more{padding:20px;font-size:19px}.more p{margin:0 0 8px;color:var(--mute)}
 .menufoot{background:var(--soft);padding:4px 48px 20px}.drawer .menufoot a{padding:14px;border:0}
+/* Landing page */
+#landing section{padding:36px 0;overflow:hidden}
+.wrap{max-width:900px;margin:auto;padding:0 20px}
+.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:0 0 14px}
+.big{font-size:clamp(40px,11.5vw,76px);font-weight:800;line-height:.98;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 18px;overflow-wrap:break-word}
+.big span{color:#8a8a8a}
+.hero1{background:var(--soft)}
+.solid,.ghost{display:inline-block;padding:13px 20px;margin:8px 8px 0 0;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+.solid{background:#111;color:#fff;border-color:#111}
+.art{height:240px;margin-top:28px;background:url(hero.webp) center/cover,linear-gradient(135deg,#ffc800 0 45%,#d60000 45% 62%,#222 62%);clip-path:polygon(18% 0,100% 8%,86% 100%,0 82%)}
+.dark{background:#141414;color:#fff}.dark .eyebrow{color:#ffc800}
+.gear{height:180px;margin:24px 0;border-radius:4px 40px;background:url(precision.webp) center/cover,repeating-linear-gradient(120deg,#222 0 26px,#333 26px 52px)}
+.stats{margin:0}.stats div{border-bottom:1px solid #444;padding:12px 0}.stats dt{font-size:36px;color:#ffc800}.stats dd{margin:0;color:#ccc}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:14px}
+.tile{display:block;min-height:280px;padding:20px;border-radius:12px;text-decoration:none;border:1px solid var(--line);background:no-repeat bottom/100% 45%;background-color:var(--soft)}
+.tile h3{font-size:25px;line-height:1.1;margin:18px 0 8px}
+.t1{background-image:url(card1.webp),linear-gradient(160deg,transparent 55%,#ffc800 55%)}
+.t2{background-image:url(card2.webp),linear-gradient(20deg,#d60000 45%,transparent 45%)}
+.t3{background-image:url(card3.webp),linear-gradient(200deg,transparent 55%,#222 55%)}
+#landing .people{padding-top:0}
+.photo{height:230px;margin-bottom:28px;background:url(people.webp) center/cover,linear-gradient(150deg,#555 0 50%,#222 50%);clip-path:polygon(0 0,70% 0,100% 100%,0 100%)}
+.cta{display:block;margin-top:32px;padding:44px 24px;background:#d60000;color:#fff;font-size:30px;font-weight:800;text-transform:uppercase;text-decoration:none;clip-path:polygon(0 0,100% 18%,100% 100%,0 100%)}
+.legal{color:var(--mute);font-size:14px;margin-top:20px}
